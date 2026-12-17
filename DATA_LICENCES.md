@@ -45,6 +45,8 @@ terms with the publisher before any wider release.
 
 **ABS Remoteness Areas 2021** (ASGS Edition 3), used only for the NT coastline on the web app's opening map (web/data/nt_coast.js, built by scripts/hero_outline.py). CC BY 4.0, (c) Australian Bureau of Statistics. https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs-edition-3
 
+**3D view (web/data/terrain3d/, scripts/terrain3d.py).** Elevation: AWS Terrain Tiles (terrarium), SRTM terrain data courtesy of the U.S. Geological Survey. Imagery: Sentinel-2 cloudless 2016 by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016), CC BY 4.0, https://s2maps.eu. Close-up imagery is streamed at view time from Esri World Imagery (Esri, Maxar, Earthstar Geographics; Esri terms: attribution, non-commercial use) and is not stored. **three.js 0.171** (web/vendor/three), MIT, (c) three.js authors.
+
 ## What we changed
 
 - Radio site ids are replaced by salted hashes.

@@ -1,0 +1,122 @@
+{
+ "bbox": [
+  132.95,
+  -23.8,
+  133.4,
+  -23.58
+ ],
+ "width_m": 45872.7,
+ "depth_m": 24326.3,
+ "grid": [
+  768,
+  407
+ ],
+ "elev_min": 640.1,
+ "elev_max": 1283.9,
+ "freq_ghz": 7.0,
+ "k": 1.333,
+ "sites": [
+  {
+   "kind": "fibre",
+   "label": "Fibre-connected site",
+   "gx": 760,
+   "gy": 114,
+   "x": 22517.7,
+   "z": -5332.6,
+   "ground": 790.7,
+   "tower_m": 45
+  },
+  {
+   "kind": "relay",
+   "label": "Relay 1",
+   "gx": 557,
+   "gy": 177,
+   "x": 10376.7,
+   "z": -1557.8,
+   "ground": 1082.7,
+   "tower_m": 40
+  },
+  {
+   "kind": "relay",
+   "label": "Relay 2",
+   "gx": 403,
+   "gy": 331,
+   "x": 1166.3,
+   "z": 7669.4,
+   "ground": 821.7,
+   "tower_m": 40
+  },
+  {
+   "kind": "relay",
+   "label": "Relay 3",
+   "gx": 249,
+   "gy": 175,
+   "x": -8044.2,
+   "z": -1677.7,
+   "ground": 1151.9,
+   "tower_m": 40
+  },
+  {
+   "kind": "community",
+   "label": "Community mobile site",
+   "gx": 30,
+   "gy": 171,
+   "x": -21142.1,
+   "z": -1917.3,
+   "ground": 801.4,
+   "tower_m": 45
+  }
+ ],
+ "alt": {
+  "kind": "relay",
+  "label": "Second path",
+  "gx": 513,
+  "gy": 117,
+  "x": 7745.1,
+  "z": -5152.9,
+  "ground": 1084.2,
+  "tower_m": 45
+ },
+ "links": [
+  {
+   "from": 0,
+   "to": 1,
+   "km": 12.7,
+   "clearance": 1.7
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "km": 13.0,
+   "clearance": 6.49
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "km": 13.1,
+   "clearance": 6.25
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "km": 13.1,
+   "clearance": 4.02
+  },
+  {
+   "from": 1,
+   "to": "alt",
+   "km": 4.5,
+   "clearance": 13.37
+  },
+  {
+   "from": "alt",
+   "to": 3,
+   "km": 16.2,
+   "clearance": 3.55
+  }
+ ],
+ "credits": [
+  "Elevation: AWS Terrain Tiles; SRTM terrain data courtesy of the U.S. Geological Survey",
+  "Imagery: Sentinel-2 cloudless 2016 by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016), CC BY 4.0"
+ ]
+}

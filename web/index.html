@@ -24,6 +24,7 @@
     <a class="brand" href="#top" aria-label="Underlink home"><img src="logo.webp" alt="" width="40" height="28"> Underlink</a>
     <nav class="nav" aria-label="Sections">
       <a href="#product">What it is</a>
+      <a href="#ground">3D view</a>
       <a href="#try">Try it</a>
       <a href="#findings">Findings</a>
       <a href="#repair">Repair</a>
@@ -123,6 +124,44 @@
       <li><strong>DCDD acts.</strong> Co-investment conditions, a letter to carriers before each wet season, and follow-up on outages.</li>
     </ol>
     <p class="note"><strong>What is new:</strong> Underlink reads the radio licence register as a network and finds, with a dominator tree, every relay a place cannot route around. A coverage map cannot show this. The Python prototype, this web app and an offline single-file version all run from the same code.</p>
+  </div>
+</section>
+
+<!-- 3D: A RADIO CHAIN ON REAL TERRAIN ----------------------------------------->
+<section id="ground" class="band">
+  <div class="wrap">
+    <h2>On the ground: a radio chain in 3D</h2>
+    <p class="section-lead">This is 46 by 24 km of the West MacDonnell Ranges at true scale, with no vertical exaggeration: Sentinel-2 imagery laid over SRTM elevation. On it stands one radio chain, from a fibre-connected site in the east, over three hilltop relays, to a community in the west. Every hop here was picked so it has real line of sight over this ground, the way a planner checks a path.</p>
+    <p class="plain"><strong>In plain words:</strong> each tall tower passes the signal to the next with a dish pointed at it. Switch one off and see whether the community still has a path to the fibre cable, then build a second path and try again.</p>
+    <div id="g3d" class="g3d">
+      <div class="g3d-stage">
+        <div class="g3d-labels"></div>
+        <div class="g3d-status" role="status"><i></i><span>Loading the 3D view…</span></div>
+        <p class="g3d-loading">Loading the terrain and towers (about 4 MB)…</p>
+        <p class="g3d-help">Drag to turn · scroll or pinch to zoom · right-drag to move</p>
+        <p class="g3d-attr" hidden>Close-up imagery: Esri, Maxar, Earthstar Geographics</p>
+      </div>
+      <aside class="g3d-panel" aria-label="3D view controls">
+        <div class="g3d-row">
+          <button type="button" class="btn-ghost" id="g3d-over">Overview</button>
+          <button type="button" class="btn" id="g3d-tour">Fly along the chain</button>
+        </div>
+        <div class="g3d-row">
+          <button type="button" class="btn-ghost g3d-toggle" id="g3d-alt" aria-pressed="false">Add a second path</button>
+          <button type="button" class="btn-ghost g3d-toggle" id="g3d-fz" aria-pressed="false">Show Fresnel zones</button>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="Time of day">
+          <span class="seg-label">Sun</span>
+          <button type="button" role="radio" aria-checked="false" data-sun="9,75">Morning</button>
+          <button type="button" role="radio" aria-checked="true" data-sun="34,48">Midday</button>
+          <button type="button" role="radio" aria-checked="false" data-sun="7,290">Evening</button>
+        </div>
+        <p class="g3d-sub">Towers</p>
+        <div class="g3d-sites"></div>
+        <div class="g3d-detail" aria-live="polite"></div>
+      </aside>
+    </div>
+    <p class="note">The terrain is real; the towers, links and settlements are illustrative and do not show real sites. Hops are about 13 km here; real NT hops are often 30 to 50 km. Elevation: AWS Terrain Tiles (SRTM terrain data courtesy of the U.S. Geological Survey). Imagery: Sentinel-2 cloudless 2016 by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016), CC BY 4.0. 3D: three.js (MIT).</p>
   </div>
 </section>
 
@@ -509,6 +548,8 @@
 <script src="app.js"></script>
 <script src="vendor/leaflet/leaflet.min.js"></script>
 <script src="maps.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+<script type="module" src="ground3d.js"></script>
 <script src="data/nt_coast.js"></script>
 <script src="hero.js"></script>
 <script src="offgrid.js"></script>

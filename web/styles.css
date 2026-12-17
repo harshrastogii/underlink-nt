@@ -693,3 +693,51 @@ input[type="checkbox"] { accent-color: var(--primary); }
 .offline-btn:hover { text-decoration: none; }
 .offline-btn span { font-weight: 500; opacity: 0.8; }
 @media (max-width: 560px) { .offline-btn { width: 100%; justify-content: center; } }
+
+/* ==== 3D view: a radio chain on real terrain ================================================== */
+.g3d { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; margin: 8px 0 12px; }
+.g3d-stage { position: relative; height: min(76vh, 720px); min-height: 460px; border-radius: 24px; overflow: hidden; background: linear-gradient(180deg, #cfe0f2, #e9dccb);
+  box-shadow: inset 0 0 0 1px rgba(22, 50, 92, 0.08), 0 16px 40px -18px rgba(22, 50, 92, 0.35); }
+.g3d-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.g3d-loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--navy); font-weight: 600; }
+.g3d.is-ready .g3d-loading { display: none; }
+.g3d-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+.g3d-tag { position: absolute; left: 0; top: 0; pointer-events: auto; display: grid; gap: 1px; text-align: left; padding: 6px 10px 6px 22px; border-radius: 12px; cursor: pointer;
+  font: 600 0.78rem/1.2 var(--font); color: var(--ink); background: rgba(255, 255, 255, 0.82); border: 1px solid rgba(22, 50, 92, 0.12);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 6px 16px -8px rgba(14, 30, 56, 0.45); white-space: nowrap; transition: opacity 150ms ease; }
+.g3d-tag[hidden] { display: none; }
+.g3d-tag::before { content: ""; position: absolute; left: 9px; top: 10px; width: 7px; height: 7px; border-radius: 50%; background: #1E6FD9; }
+.g3d-tag::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 2px; height: 7px; background: rgba(255, 255, 255, 0.9); }
+.g3d-tag span { font-weight: 500; color: var(--muted); font-size: 0.72rem; }
+.g3d-tag.is-spof::before { background: #E4602E; }
+.g3d-tag.is-off { background: rgba(253, 230, 218, 0.92); }
+.g3d-tag.is-off::before { background: #8A96A3; }
+.g3d-tag.is-sel { outline: 2px solid #1E6FD9; outline-offset: 1px; }
+.g3d-note { position: absolute; left: 0; top: 0; font: 700 0.75rem var(--font); color: #A83A12; background: rgba(255, 255, 255, 0.8); padding: 3px 8px; border-radius: 8px; white-space: nowrap; }
+.g3d-status { position: absolute; left: 14px; top: 14px; z-index: 2; display: flex; align-items: center; gap: 8px; max-width: calc(100% - 28px); padding: 8px 14px; border-radius: 999px;
+  font: 600 0.85rem var(--font); color: var(--navy); background: rgba(255, 255, 255, 0.78); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 18px -8px rgba(14, 30, 56, 0.4); }
+.g3d-status i { width: 9px; height: 9px; border-radius: 50%; background: #22A55E; flex: none; box-shadow: 0 0 0 3px rgba(34, 165, 94, 0.2); }
+.g3d-status.is-down i { background: #E4602E; box-shadow: 0 0 0 3px rgba(228, 96, 46, 0.22); }
+.g3d-help { position: absolute; right: 14px; bottom: 10px; z-index: 2; margin: 0; font-size: 0.75rem; color: rgba(255, 255, 255, 0.95); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
+.g3d-panel { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 22px; background: var(--lg-fill-static); border: 1px solid var(--lg-edge); box-shadow: var(--lg-rim), var(--lg-shadow);
+  max-height: min(76vh, 720px); overflow: auto; }
+.g3d-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.g3d-row .btn, .g3d-row .btn-ghost { flex: 1 1 auto; }
+.g3d-toggle[aria-pressed="true"] { background: #E8F1FD; border-color: rgba(30, 111, 217, 0.45); color: var(--navy); }
+.g3d-sub { margin: 4px 0 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.g3d-sites { display: flex; flex-wrap: wrap; gap: 6px; }
+.g3d-sites button, .g3d-link { font: 600 0.8rem var(--font); border: 1px solid var(--lg-edge); background: rgba(255, 255, 255, 0.7); color: var(--ink); border-radius: 999px; padding: 6px 11px; cursor: pointer; }
+.g3d-sites button:hover, .g3d-link:hover { background: #fff; }
+.g3d-detail h4 { margin: 4px 0 6px; font-size: 1.05rem; color: var(--navy); }
+.g3d-detail dl { margin: 0 0 6px; display: grid; gap: 4px; font-size: 0.85rem; }
+.g3d-detail dl div { display: grid; grid-template-columns: 64px 1fr; gap: 8px; }
+.g3d-detail dt { color: var(--muted); } .g3d-detail dd { margin: 0; }
+.g3d-links { list-style: none; padding: 0; margin: 6px 0 10px; display: grid; gap: 6px; }
+.g3d-link { border-radius: 12px; text-align: left; width: 100%; font-weight: 500; }
+.g3d-profile { width: 100%; height: auto; margin-top: 8px; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
+.g3d-pcap { font-size: 0.75rem; color: var(--muted); margin: 6px 0 0; }
+.g3d-hint { font-size: 0.85rem; color: var(--muted); margin: 0; }
+@media (max-width: 980px) { .g3d { grid-template-columns: 1fr; } .g3d-panel { max-height: none; } .g3d-stage { height: 62vh; min-height: 380px; } }
+@media (max-width: 560px) { .g3d-help { display: none; } .g3d-status { font-size: 0.78rem; } .g3d-tag { font-size: 0.7rem; padding: 4px 8px 4px 18px; } .g3d-tag::before { left: 7px; top: 8px; } .g3d-tag span { font-size: 0.64rem; } }
+.g3d-attr { position: absolute; left: 14px; bottom: 10px; z-index: 2; margin: 0; font-size: 0.7rem; color: rgba(255, 255, 255, 0.95); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
